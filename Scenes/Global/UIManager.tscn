@@ -1,0 +1,153 @@
+[gd_scene load_steps=2 format=3 uid="uid://brows21mkurqo"]
+
+[ext_resource type="Script" uid="uid://djyt6wo6qbbsq" path="res://Scenes/Global/UIManager.gd" id="1_2ehad"]
+
+[node name="UIManager" type="CanvasLayer"]
+script = ExtResource("1_2ehad")
+
+[node name="HUD" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="HUD"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -129.0
+offset_bottom = 59.0
+grow_horizontal = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="HUD/Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HUD/Panel/MarginContainer"]
+layout_mode = 2
+
+[node name="Funds" type="HBoxContainer" parent="HUD/Panel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="HUD/Panel/MarginContainer/VBoxContainer/Funds"]
+layout_mode = 2
+text = "Funds: "
+
+[node name="Value" type="Label" parent="HUD/Panel/MarginContainer/VBoxContainer/Funds"]
+layout_mode = 2
+text = "$"
+
+[node name="Portfolio" type="HBoxContainer" parent="HUD/Panel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="HUD/Panel/MarginContainer/VBoxContainer/Portfolio"]
+layout_mode = 2
+text = "Portfolio: "
+
+[node name="Value" type="Label" parent="HUD/Panel/MarginContainer/VBoxContainer/Portfolio"]
+layout_mode = 2
+text = "$"
+
+[node name="Menu" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="Menu"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -138.5
+offset_top = -93.0
+offset_right = 138.5
+offset_bottom = 93.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="Menu/Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Menu/Panel/MarginContainer"]
+layout_mode = 2
+
+[node name="Resume" type="Button" parent="Menu/Panel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Resume"
+
+[node name="Portfolio" type="Button" parent="Menu/Panel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "Portfolio"
+
+[node name="Scoreboard" type="Button" parent="Menu/Panel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "Scoreboard"
+
+[node name="Exit" type="Button" parent="Menu/Panel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Exit"
+
+[node name="LoadingScreen" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="ColorRect" parent="LoadingScreen"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="LoadingScreen"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 48
+text = "Loading..."
+
+[connection signal="pressed" from="Menu/Panel/MarginContainer/VBoxContainer/Resume" to="." method="toggle_menu"]
+[connection signal="pressed" from="Menu/Panel/MarginContainer/VBoxContainer/Exit" to="." method="_on_exit_pressed"]
