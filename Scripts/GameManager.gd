@@ -1,24 +1,29 @@
 extends Node
 
 signal scene_transitioned
+signal interact
+signal server_status(message: String)
 
 var current_scene = null
 
 func _ready():
 	var root = get_tree().root
 	current_scene = root.get_child(root.get_child_count() - 1)
-	#print("=== Starting Game ===")
-	#
-	## Check if running as dedicated server
-	#if is_server_mode():
-		#print("Running in server mode")
-		#Network.host_game()
-	#else:
-		#print("Running in client mode")
+	print("=== Starting Game ===")
+	
+	# Check if running as dedicated server
+	if is_server_mode():
+		print("Running in server mode")
+		# Hide mouse cursor on server
+		Input.set_mouse_mode(Input.MOUSE_MODE_HIDDEN)
+		Network.host_game()
+	else:
+		print("Running in client mode")
+		Network._setup_discovery_listener()
 
 func is_server_mode() -> bool:
 	var args = OS.get_cmdline_args()
-	return ("--server" in args) || ("--dedicated" in args)
+	return ("--server" in args) || ("--dedicated" in args) || ("--headless" in args)
 
 func change_scene(path: String):
 	call_deferred("_goto_scene", path)
@@ -51,3 +56,8 @@ func change_scene_with_transition(path: String):
 func join_game(address: String):
 	UiManager.hide_hud()
 	Network.join_game(address)
+
+func start_game_setup():
+	UiManager.show_hud()
+	if OS.get_name() == "Android" || OS.get_name() == "iOS":
+		UiManager.toggle_controller()

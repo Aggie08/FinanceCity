@@ -1,0 +1,33 @@
+[gd_scene load_steps=4 format=3 uid="uid://b47v3evm83l6b"]
+
+[ext_resource type="Script" uid="uid://b4u2g1wf47nm1" path="res://Scenes/Misc/mobile_joystick.gd" id="1_vegll"]
+[ext_resource type="Texture2D" uid="uid://6k76ortjrkj5" path="res://Assets/MobileJoystick/mobile-ring.png" id="2_jch5x"]
+[ext_resource type="Texture2D" uid="uid://dcpfvvdl8l5iy" path="res://Assets/MobileJoystick/mobile-joystick-tip.png" id="3_lel00"]
+
+[node name="MobileJoystick" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_vegll")
+max_distance = 75.0
+mobile_only = false
+
+[node name="Base" type="TextureRect" parent="."]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("2_jch5x")
+
+[node name="Knob" type="TextureRect" parent="Base"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -37.5
+offset_top = -37.5
+offset_right = 37.5
+offset_bottom = 37.5
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_lel00")

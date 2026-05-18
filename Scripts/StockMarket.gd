@@ -1,9 +1,9 @@
 extends Node
 
 # Configuration
-@export var update_interval: float = 60.0  # Time between price updates (seconds)
-@export var min_companies: int = 1
-@export var max_companies: int = 5
+@export var update_interval: float = 5.0  # Time between price updates (seconds)
+@export var min_companies: int = 2
+@export var max_companies: int = 10
 @export var min_volatility: float = 0.02  # Minimum price change percentage
 @export var max_volatility: float = 0.15  # Maximum price change percentage
 
@@ -58,6 +58,34 @@ class Company:
 	
 	func is_falling() -> bool:
 		return current_price < previous_price
+	
+	# NEW: Serialization methods for network sync
+	func to_dict() -> Dictionary:
+		return {
+			"name": name,
+			"ticker": ticker,
+			"current_price": current_price,
+			"previous_price": previous_price,
+			"initial_price": initial_price,
+			"sector": sector,
+			"volatility": volatility,
+			"trend": trend,
+			"price_history": price_history
+		}
+	
+	static func from_dict(data: Dictionary) -> Company:
+		var company = Company.new(
+			data["name"],
+			data["ticker"],
+			data["initial_price"],
+			data["sector"],
+			data["volatility"]
+		)
+		company.current_price = data["current_price"]
+		company.previous_price = data["previous_price"]
+		company.trend = data["trend"]
+		company.price_history = data["price_history"].duplicate()
+		return company
 
 # Company name components
 var company_prefixes = [
@@ -103,6 +131,10 @@ func _start():
 	_generate_companies()
 	_setup_update_timer()
 	print("Stock Market initialized with %d companies" % companies.size())
+	
+	# NEW: If we're the server, sync initial data to all clients
+	if multiplayer.is_server():
+		call_deferred("_sync_initial_data_to_all_clients")
 
 func _setup_update_timer():
 	update_timer = Timer.new()
@@ -166,12 +198,17 @@ func _update_market():
 	if not is_market_open:
 		return
 	
+	# Only the server should calculate price updates
+	if not multiplayer.is_server():
+		return
+	
 	# Update overall market trend (slowly shifts over time)
 	market_trend += randf_range(-0.1, 0.1)
 	market_trend = clamp(market_trend, -1.0, 1.0)
 	
 	# Check for market events
 	var avg_change = 0.0
+	var price_updates: Array[Dictionary] = []
 	
 	# Update each company's stock price
 	for company in companies:
@@ -193,6 +230,13 @@ func _update_market():
 		company.update_price(new_price)
 		avg_change += company.get_price_change_percent()
 		
+		# Store update for network sync
+		price_updates.append({
+			"ticker": company.ticker,
+			"price": new_price,
+			"previous_price": old_price
+		})
+		
 		emit_signal("price_changed", company, old_price, new_price)
 	
 	# Check for market events
@@ -203,6 +247,94 @@ func _update_market():
 		emit_signal("market_boom")
 	
 	emit_signal("market_updated")
+	
+	# NEW: Sync price updates to all clients
+	_sync_price_updates_to_clients(price_updates)
+
+# NEW: Network synchronization methods
+func _sync_initial_data_to_all_clients():
+	"""Called by server to sync initial company data to all connected clients"""
+	if not multiplayer.is_server():
+		return
+	
+	var companies_data: Array[Dictionary] = []
+	for company in companies:
+		companies_data.append(company.to_dict())
+	
+	# Send to all connected peers
+	for peer_id in multiplayer.get_peers():
+		_sync_initial_data.rpc_id(peer_id, companies_data, market_trend)
+
+@rpc("authority", "call_remote", "reliable")
+func _sync_initial_data(companies_data: Array[Dictionary], initial_market_trend: float):
+	"""Receives initial company data from server (client-side)"""
+	if multiplayer.is_server():
+		return  # Server already has the data
+	
+	print("Receiving initial stock market data from server...")
+	
+	# Clear any existing data
+	companies.clear()
+	
+	# Reconstruct companies from received data
+	for company_data in companies_data:
+		var company = Company.from_dict(company_data)
+		companies.append(company)
+		emit_signal("company_added", company)
+	
+	market_trend = initial_market_trend
+	
+	print("Stock Market synced: %d companies loaded" % companies.size())
+	emit_signal("market_updated")
+
+func _sync_price_updates_to_clients(price_updates: Array[Dictionary]):
+	"""Called by server to broadcast price updates to all clients"""
+	if not multiplayer.is_server():
+		return
+	
+	# Broadcast to all clients
+	_receive_price_updates.rpc(price_updates, market_trend)
+
+@rpc("authority", "call_remote", "unreliable")
+func _receive_price_updates(price_updates: Array[Dictionary], new_market_trend: float):
+	"""Receives price updates from server (client-side)"""
+	if multiplayer.is_server():
+		return  # Server already updated its own prices
+	
+	market_trend = new_market_trend
+	
+	# Apply price updates
+	for update in price_updates:
+		var company = get_company_by_ticker(update["ticker"])
+		if company:
+			var old_price = company.current_price
+			company.update_price(update["price"])
+			emit_signal("price_changed", company, old_price, update["price"])
+	
+	emit_signal("market_updated")
+
+# NEW: Method to request initial data (called by clients when they connect)
+func request_initial_data():
+	"""Client calls this to request initial market data from server"""
+	if multiplayer.is_server():
+		return  # Server doesn't need to request data
+	
+	_request_sync.rpc_id(1)  # Request from server (peer ID 1)
+
+@rpc("any_peer", "call_remote", "reliable")
+func _request_sync():
+	"""Server receives sync request from a client"""
+	if not multiplayer.is_server():
+		return
+	
+	var requester_id = multiplayer.get_remote_sender_id()
+	print("Client %d requesting stock market data" % requester_id)
+	
+	var companies_data: Array[Dictionary] = []
+	for company in companies:
+		companies_data.append(company.to_dict())
+	
+	_sync_initial_data.rpc_id(requester_id, companies_data, market_trend)
 
 func get_company_by_ticker(ticker: String) -> Company:
 	for company in companies:

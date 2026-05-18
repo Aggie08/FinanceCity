@@ -22,7 +22,7 @@ offset_right = 152.5
 offset_bottom = 107.0
 grow_horizontal = 2
 theme_override_font_sizes/normal_font_size = 48
-text = "Finance City"
+text = "Finance Sim"
 fit_content = true
 
 [node name="VBoxContainer" type="VBoxContainer" parent="."]
@@ -39,6 +39,9 @@ offset_bottom = 50.5
 grow_horizontal = 2
 grow_vertical = 2
 
+[node name="ErrorLabel" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+
 [node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer"]
 layout_mode = 2
 
@@ -53,15 +56,20 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 text = "Connect"
 
-[node name="Button" type="Button" parent="VBoxContainer"]
+[node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer"]
 layout_mode = 2
-text = "Sumary"
+
+[node name="Status" type="Label" parent="VBoxContainer/HBoxContainer2"]
+layout_mode = 2
+text = "Status: "
+
+[node name="ServerStatus" type="Label" parent="VBoxContainer/HBoxContainer2"]
+layout_mode = 2
 
 [node name="Exit" type="Button" parent="VBoxContainer"]
 layout_mode = 2
 size_flags_vertical = 3
 text = "Exit"
 
-[connection signal="pressed" from="VBoxContainer/HBoxContainer/Join" to="." method="_join_pressed"]
-[connection signal="pressed" from="VBoxContainer/Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/Join" to="." method="_on_join_pressed"]
 [connection signal="pressed" from="VBoxContainer/Exit" to="." method="_on_exit_pressed"]

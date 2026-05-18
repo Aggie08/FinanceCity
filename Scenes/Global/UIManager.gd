@@ -3,6 +3,7 @@ extends CanvasLayer
 @onready var hud: Control = $HUD
 @onready var loading_screen: Control = $LoadingScreen
 @onready var menu: Control = $Menu
+@onready var controller: Control = $Controller
 
 func _ready():
 	# Make sure this layer is above game scenes
@@ -10,6 +11,7 @@ func _ready():
 	menu.visible = false
 	hud.visible = false
 	loading_screen.visible = false
+	controller.visible = false
 
 func _input(event):
 	if event.is_action_pressed("menu"):
@@ -29,6 +31,15 @@ func show_loading_screen():
 
 func hide_loading_screen():
 	loading_screen.visible = false
+
+func toggle_controller():
+	controller.visible = !controller.visible
+
+func _on_interact_pressed() -> void:
+	GameManager.interact.emit()
+
+func _on_menu_pressed() -> void:
+	toggle_menu()
 
 
 func _on_exit_pressed() -> void:

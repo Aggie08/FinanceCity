@@ -1,14 +1,75 @@
-[gd_scene load_steps=10 format=3 uid="uid://xwfc035uq7ar"]
+[gd_scene load_steps=26 format=3 uid="uid://xwfc035uq7ar"]
 
 [ext_resource type="Script" uid="uid://ca3vlkkhu3tcu" path="res://Scenes/Characters/player.gd" id="1_40svl"]
 [ext_resource type="Texture2D" uid="uid://b3vx5lxjvtw7f" path="res://Assets/Characters/Small-8-Direction-Characters_by_AxulArt.png" id="2_40svl"]
 
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_40svl"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 2
+properties/1/path = NodePath(".:velocity")
+properties/1/spawn = true
+properties/1/replication_mode = 2
+properties/2/path = NodePath("AnimatedSprite2D:animation")
+properties/2/spawn = true
+properties/2/replication_mode = 2
+properties/3/path = NodePath(".:facing_direction")
+properties/3/spawn = true
+properties/3/replication_mode = 1
+properties/4/path = NodePath("PlayerName:text")
+properties/4/spawn = true
+properties/4/replication_mode = 1
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_40svl"]
 size = Vector2(9, 10)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_40svl"]
+atlas = ExtResource("2_40svl")
+region = Rect2(64, 48, 16, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gdgf0"]
+atlas = ExtResource("2_40svl")
+region = Rect2(96, 48, 16, 24)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_al8ar"]
 atlas = ExtResource("2_40svl")
 region = Rect2(32, 48, 16, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xo8ps"]
+atlas = ExtResource("2_40svl")
+region = Rect2(0, 48, 16, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fcmex"]
+atlas = ExtResource("2_40svl")
+region = Rect2(64, 24, 16, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_25bbb"]
+atlas = ExtResource("2_40svl")
+region = Rect2(64, 48, 16, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cueqf"]
+atlas = ExtResource("2_40svl")
+region = Rect2(64, 72, 16, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_01b8d"]
+atlas = ExtResource("2_40svl")
+region = Rect2(64, 48, 16, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xccyk"]
+atlas = ExtResource("2_40svl")
+region = Rect2(96, 24, 16, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h1n2f"]
+atlas = ExtResource("2_40svl")
+region = Rect2(96, 48, 16, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dxpk4"]
+atlas = ExtResource("2_40svl")
+region = Rect2(96, 72, 16, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_15c3i"]
+atlas = ExtResource("2_40svl")
+region = Rect2(96, 48, 16, 24)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_gy20a"]
 atlas = ExtResource("2_40svl")
@@ -26,15 +87,89 @@ region = Rect2(32, 72, 16, 24)
 atlas = ExtResource("2_40svl")
 region = Rect2(32, 48, 16, 24)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_yt1oc"]
+atlas = ExtResource("2_40svl")
+region = Rect2(0, 24, 16, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jnx77"]
+atlas = ExtResource("2_40svl")
+region = Rect2(0, 48, 16, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hy8lp"]
+atlas = ExtResource("2_40svl")
+region = Rect2(0, 72, 16, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uxymp"]
+atlas = ExtResource("2_40svl")
+region = Rect2(0, 48, 16, 24)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_gdgf0"]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_40svl")
+}],
+"loop": true,
+"name": &"idle_down",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gdgf0")
+}],
+"loop": true,
+"name": &"idle_left",
+"speed": 5.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_al8ar")
 }],
 "loop": true,
-"name": &"Idle",
+"name": &"idle_right",
 "speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xo8ps")
+}],
+"loop": true,
+"name": &"idle_up",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fcmex")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_25bbb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cueqf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_01b8d")
+}],
+"loop": true,
+"name": &"run_down",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xccyk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h1n2f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dxpk4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_15c3i")
+}],
+"loop": true,
+"name": &"run_left",
+"speed": 7.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -50,13 +185,34 @@ animations = [{
 "texture": SubResource("AtlasTexture_utp2y")
 }],
 "loop": true,
-"name": &"Run",
+"name": &"run_right",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yt1oc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jnx77")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hy8lp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uxymp")
+}],
+"loop": true,
+"name": &"run_up",
 "speed": 7.0
 }]
 
 [node name="Player" type="CharacterBody2D"]
+collision_mask = 7
 motion_mode = 1
 script = ExtResource("1_40svl")
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="."]
+replication_config = SubResource("SceneReplicationConfig_40svl")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(-0.5, -5)
@@ -65,6 +221,21 @@ shape = SubResource("RectangleShape2D_40svl")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 position = Vector2(0, -11)
 sprite_frames = SubResource("SpriteFrames_gdgf0")
-animation = &"Run"
-autoplay = "Idle"
-frame_progress = 0.9848338
+animation = &"idle_down"
+autoplay = "idle_down"
+
+[node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(1.5, 1.5)
+position_smoothing_enabled = true
+
+[node name="PlayerName" type="Label" parent="."]
+offset_left = -25.0
+offset_top = -40.0
+offset_right = 25.0
+offset_bottom = -17.0
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RayCast2D" type="RayCast2D" parent="."]
+target_position = Vector2(0, 16)
+collide_with_areas = true

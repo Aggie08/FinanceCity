@@ -1,6 +1,10 @@
-[gd_scene load_steps=2 format=3 uid="uid://brows21mkurqo"]
+[gd_scene load_steps=6 format=3 uid="uid://brows21mkurqo"]
 
 [ext_resource type="Script" uid="uid://djyt6wo6qbbsq" path="res://Scenes/Global/UIManager.gd" id="1_2ehad"]
+[ext_resource type="PackedScene" uid="uid://b47v3evm83l6b" path="res://Scenes/Misc/mobile_joystick.tscn" id="2_5w81e"]
+[ext_resource type="PackedScene" uid="uid://bbi20hhmgw0uh" path="res://Scenes/UI/stock_ui_demo.tscn" id="2_ou62b"]
+[ext_resource type="Texture2D" uid="uid://de6pvf4ulwrep" path="res://Assets/Sprites/interact_button.png" id="3_ycal2"]
+[ext_resource type="Texture2D" uid="uid://dnwsbeut1gngb" path="res://Assets/Sprites/menu_button.png" id="4_8pyw4"]
 
 [node name="UIManager" type="CanvasLayer"]
 script = ExtResource("1_2ehad")
@@ -18,8 +22,8 @@ layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -129.0
-offset_bottom = 59.0
+offset_left = -177.0
+offset_bottom = 103.0
 grow_horizontal = 0
 
 [node name="MarginContainer" type="MarginContainer" parent="HUD/Panel"]
@@ -34,30 +38,8 @@ theme_override_constants/margin_top = 8
 theme_override_constants/margin_right = 8
 theme_override_constants/margin_bottom = 8
 
-[node name="VBoxContainer" type="VBoxContainer" parent="HUD/Panel/MarginContainer"]
+[node name="StockUIDemo" parent="HUD/Panel/MarginContainer" instance=ExtResource("2_ou62b")]
 layout_mode = 2
-
-[node name="Funds" type="HBoxContainer" parent="HUD/Panel/MarginContainer/VBoxContainer"]
-layout_mode = 2
-
-[node name="Label" type="Label" parent="HUD/Panel/MarginContainer/VBoxContainer/Funds"]
-layout_mode = 2
-text = "Funds: "
-
-[node name="Value" type="Label" parent="HUD/Panel/MarginContainer/VBoxContainer/Funds"]
-layout_mode = 2
-text = "$"
-
-[node name="Portfolio" type="HBoxContainer" parent="HUD/Panel/MarginContainer/VBoxContainer"]
-layout_mode = 2
-
-[node name="Label" type="Label" parent="HUD/Panel/MarginContainer/VBoxContainer/Portfolio"]
-layout_mode = 2
-text = "Portfolio: "
-
-[node name="Value" type="Label" parent="HUD/Panel/MarginContainer/VBoxContainer/Portfolio"]
-layout_mode = 2
-text = "$"
 
 [node name="Menu" type="Control" parent="."]
 visible = false
@@ -149,5 +131,57 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 48
 text = "Loading..."
 
+[node name="Controller" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="MobileJoystick" parent="Controller" instance=ExtResource("2_5w81e")]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 34.0
+offset_top = -171.0
+offset_right = 34.0
+offset_bottom = -171.0
+grow_vertical = 0
+mobile_only = true
+use_input_actions = true
+action_left = "move_left"
+action_right = "move_right"
+action_up = "move_up"
+action_down = "move_down"
+
+[node name="Interact" type="TextureButton" parent="Controller"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -95.0
+offset_top = -93.0
+offset_right = -31.0
+offset_bottom = -28.0
+grow_horizontal = 0
+grow_vertical = 0
+texture_normal = ExtResource("3_ycal2")
+
+[node name="Menu" type="TextureButton" parent="Controller"]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 12.0
+offset_right = 79.0
+offset_bottom = 76.0
+texture_normal = ExtResource("4_8pyw4")
+
 [connection signal="pressed" from="Menu/Panel/MarginContainer/VBoxContainer/Resume" to="." method="toggle_menu"]
 [connection signal="pressed" from="Menu/Panel/MarginContainer/VBoxContainer/Exit" to="." method="_on_exit_pressed"]
+[connection signal="pressed" from="Controller/Interact" to="." method="_on_interact_pressed"]
+[connection signal="pressed" from="Controller/Menu" to="." method="_on_menu_pressed"]
